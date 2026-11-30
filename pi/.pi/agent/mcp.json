@@ -5,6 +5,14 @@
       "auth": {
         "provider": "radius"
       }
+    },
+    "todoist": {
+      "url": "https://ai.todoist.net/mcp",
+      "description": "Todoist: create, update and search tasks, projects and labels"
+    },
+    "notion": {
+      "url": "https://mcp.notion.com/mcp",
+      "description": "Notion: search, read and update pages and databases"
     }
   }
 }
