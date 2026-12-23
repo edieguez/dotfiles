@@ -1,9 +1,32 @@
 {
   "tiers": {
-    "hard": ["anthropic/claude-opus-5-5"],
-    "medium": ["anthropic/claude-sonnet-5-5"],
-    "easy": ["github-copilot/claude-sonnet-4.6", "anthropic/claude-haiku-5-5"]
+    "hard": [
+      "anthropic/claude-opus-5-6",
+      "github-copilot/mai-code-2",
+      "openrouter/z-ai/glm-5.3:free",
+      "openrouter/prime-intellect/intellect-4:free",
+      "openrouter/nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "medium": [
+      "anthropic/claude-sonnet-5-6",
+      "github-copilot/mai-code-2",
+      "openrouter/z-ai/glm-5.3:free",
+      "openrouter/prime-intellect/intellect-4:free",
+      "openrouter/nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "easy": [
+      "anthropic/claude-haiku-5-5",
+      "github-copilot/mai-code-2-flash",
+      "openrouter/google/gemma-4-31b-it:free",
+      "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "openrouter/nvidia/nemotron-3.5-super-vl:free"
+    ]
   },
+  "maxThinking": "xhigh",
   "classifier": "openrouter/perplexity/pplx-decider-v1.3:free",
-  "private": []
+  "private": [],
+  "allowPaid": false,
+  "cooldownMinutes": 30,
+  "logins": ["anthropic", "github-copilot", "openrouter"],
+  "skipLogin": []
 }

@@ -17,12 +17,17 @@ Configuration for the [Pi coding agent](https://pi.dev), stowed into
   - `git-checkpoint.ts`: restores code when using `/fork`.
   - `status-footer.ts`: clearer footer with classifier activity (`/footer`).
   - `model-router/`: `router/auto` picks a model per task (easy, medium,
-    hard) with the free classifier; `/route` forces a level. Models,
-    classifier and private folders are in `model-router/config.json`; a
-    machine can override them in `~/.pi/agent/model-router.json` (not
-    versioned, e.g. `{ "tiers": { "easy": ["anthropic/claude-haiku-5-5"] } }`).
-    Tiers without credentials fall back to other tiers, then to any logged-in
-    model, so the default `router/auto` works with any provider.
+    hard) with the free classifier; `/route` forces a level (`max` = hard
+    with xhigh thinking). Models, classifier and private folders are in
+    `model-router/config.json`; a machine can override them in
+    `~/.pi/agent/model-router.json` (not versioned, e.g.
+    `{ "tiers": { "easy": ["anthropic/claude-haiku-5-5"] } }`).
+    Each tier lists Anthropic (Claude Pro), then Copilot models that are
+    cheap in premium requests (annual Copilot Pro), then free OpenRouter
+    models. A usage-limit error skips that provider for 30 minutes. Without
+    any tier model, it uses a free or local model, never a paid one
+    (`"allowPaid": true` changes that). At startup it offers `/login` for
+    Anthropic, Copilot and OpenRouter when they are missing.
   - `plan-mode`, `subagent`: copies of Pi's bundled examples (not links, so
     they work wherever Pi is installed; refresh them by hand after major Pi
     upgrades).
@@ -53,8 +58,8 @@ Skills live in `~/.agents/skills/`. This package versions `pdf-tools`
 brew install pi-coding-agent stow jq
 cd ~/.dotfiles && pi/bootstrap.sh    # stow, git filter, login check
 pi auth login anthropic              # main models (any provider works)
-pi auth login openrouter --api-key   # optional: router classifier
-pi auth login github-copilot         # optional: router "easy" tier
+pi auth login openrouter --api-key   # optional: classifier, free models
+pi auth login github-copilot         # optional: router backup provider
 pi auth login radius                 # optional: MCP server and web search
 rex skill setup                      # Rex skill for agents (optional)
 ```
