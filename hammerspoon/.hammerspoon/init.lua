@@ -479,6 +479,40 @@ do
 end
 
 ---------------------------------------------------------------------------
+-- HRM (home row mods app) only when no custom keyboard is connected.
+-- The Sofle and the Lily58 do home row mods in firmware.
+---------------------------------------------------------------------------
+local HRM_ID = "com.wontaeyang.HRM"
+local HRM_BOARDS = {
+    { vendor = 0x424C, product = 0x5343 }, -- Sofle (soflecat)
+    { vendor = 0x04D8, product = 0xEB2D }, -- Lily58
+}
+
+local function boardConnected()
+    for _, d in ipairs(hs.usb.attachedDevices() or {}) do
+        for _, b in ipairs(HRM_BOARDS) do
+            if d.vendorID == b.vendor and d.productID == b.product then return true end
+        end
+    end
+    return false
+end
+
+local function syncHRM()
+    local app = hs.application.get(HRM_ID)
+    if boardConnected() then
+        if app then app:kill() end
+    elseif not app then
+        hs.application.open(HRM_ID)
+    end
+end
+
+-- Debounce: a board can drop and come back during a reset or a re-plug.
+FM.hrmTimer = hs.timer.delayed.new(1.5, syncHRM)
+FM.usbWatcher = hs.usb.watcher.new(function() FM.hrmTimer:start() end)
+FM.usbWatcher:start()
+syncHRM()
+
+---------------------------------------------------------------------------
 -- Shortcuts
 ---------------------------------------------------------------------------
 local config = {}
